@@ -14,7 +14,7 @@ jobs:
           docker compose config --quiet
           docker compose up -d --build
           for route in 3001/users 3002/products 3003/orders; do
-            curl -fsS --retry 20 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$route" | jq -e 'type=="array"'
+            curl -fsS --retry 20 --retry-all-errors --retry-max-time 75 --retry-delay 2 "http://127.0.0.1:$route" | jq -e 'type=="array"'
           done
           for i in {1..30}; do
             if docker compose logs payment-service | grep -q 'waiting for orders'; then exit 0; fi
