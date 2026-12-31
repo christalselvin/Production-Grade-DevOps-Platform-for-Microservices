@@ -29,7 +29,7 @@ flowchart TD
 
 ## Inspect and run locally
 
-Use an isolated development machine with Docker and Compose v2. The [Compose configuration](docker-compose.yml) includes demo broker credentials and publishes application and broker ports. Keep the stack off public networks and never reuse the sample credentials.
+Use an isolated development machine with Docker and Compose v2. The [Compose configuration](docker-compose.yml) publishes only on localhost. Both the consumer and the broker read a temporary password from the same environment. Set it once per session and keep it until the stack is stopped.
 
 ```sh
 export RABBITMQ_PASSWORD="$(openssl rand -hex 24)"
@@ -46,7 +46,7 @@ Check broker readiness separately from container startup. If the payment service
 ## Implementation status
 
 - **Included** — four services, Dockerfiles, Compose networking, RabbitMQ, Jenkins build stages and [Terraform configuration](Terraform/).
-- **Next steps** — add integration tests and service health checks, use a managed secrets store for hosted environments and publish immutable image tags.
+- **Next steps** — expand the existing smoke tests and add service health checks, use a managed secrets store for hosted environments and publish immutable image tags.
 - **Longer-term design** — Kubernetes, Argo CD, automated rollouts and distributed tracing. These are goals for this lab.
 
 [Christal Selvin](https://github.com/christalselvin) · [LinkedIn](https://www.linkedin.com/in/christal4/)
