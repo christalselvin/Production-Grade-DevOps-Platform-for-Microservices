@@ -1,5 +1,7 @@
 # Building four microservices with Jenkins and Docker Compose
 
+[![Checks](https://github.com/christalselvin/Production-Grade-DevOps-Platform-for-Microservices/actions/workflows/checks.yml/badge.svg)](https://github.com/christalselvin/Production-Grade-DevOps-Platform-for-Microservices/actions/workflows/checks.yml)
+
 A portfolio lab for building services written in four languages and running them together with RabbitMQ. The repository includes service code, container definitions, a Jenkins build pipeline and a separate Terraform example.
 
 ## Service map
@@ -30,6 +32,7 @@ flowchart TD
 Use an isolated development machine with Docker and Compose v2. The [Compose configuration](docker-compose.yml) includes demo broker credentials and publishes application and broker ports. Keep the stack off public networks and never reuse the sample credentials.
 
 ```sh
+export RABBITMQ_PASSWORD="$(openssl rand -hex 24)"
 docker compose config --quiet
 docker compose build
 docker compose up -d
@@ -43,7 +46,7 @@ Check broker readiness separately from container startup. If the payment service
 ## Implementation status
 
 - **Included** — four services, Dockerfiles, Compose networking, RabbitMQ, Jenkins build stages and [Terraform configuration](Terraform/).
-- **Next steps** — add integration tests and service health checks, separate credentials from the demo configuration and publish immutable image tags.
+- **Next steps** — add integration tests and service health checks, use a managed secrets store for hosted environments and publish immutable image tags.
 - **Longer-term design** — Kubernetes, Argo CD, automated rollouts and distributed tracing. These are goals for this lab.
 
 [Christal Selvin](https://github.com/christalselvin) · [LinkedIn](https://www.linkedin.com/in/christal4/)

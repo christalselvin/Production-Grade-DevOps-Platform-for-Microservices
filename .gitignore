@@ -12,3 +12,9 @@ target/
 
 # Logs
 *.log
+.env
+.env.*
+*.tfvars
+*.tfstate.lock.info
+__pycache__/
+venv/

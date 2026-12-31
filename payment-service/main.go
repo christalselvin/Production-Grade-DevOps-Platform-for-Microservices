@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"log"
+	"net/url"
+	"os"
 	"time"
 
 	amqp "github.com/rabbitmq/amqp091-go"
@@ -10,18 +12,23 @@ import (
 
 func main() {
 
+	password := os.Getenv("RABBITMQ_PASSWORD")
+	if password == "" {
+		log.Fatal("Set RABBITMQ_PASSWORD before starting the consumer")
+	}
+	uri := url.URL{Scheme: "amqp", Host: "rabbitmq:5672", User: url.UserPassword("admin", password), Path: "/"}
 	var conn *amqp.Connection
 	var err error
 
 	// Retry logic for RabbitMQ connection
 	for i := 0; i < 10; i++ {
-		conn, err = amqp.Dial("amqp://guest:guest@rabbitmq:5672/")
+		conn, err = amqp.Dial(uri.String())
 		if err == nil {
 			break
 		}
 
 		log.Println("Waiting for RabbitMQ to start...")
-		log.Println(err)
+		log.Println("Broker connection failed")
 		time.Sleep(5 * time.Second)
 	}
 

@@ -1,0 +1,23 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify lab
+        run: |
+          export RABBITMQ_PASSWORD="$(openssl rand -hex 24)"
+          docker compose config --quiet
+          docker compose up -d --build
+          for route in 3001/users 3002/products 3003/orders; do
+            curl -fsS --retry 20 --retry-connrefused --retry-delay 2 "http://127.0.0.1:$route" | jq -e 'type=="array"'
+          done
+          for i in {1..30}; do
+            if docker compose logs payment-service | grep -q 'waiting for orders'; then exit 0; fi
+            sleep 2
+          done
+          exit 1
