@@ -1,3 +1,5 @@
+![Microservices build pipeline — four connected servers](docs/cover.jpg)
+
 # Building four microservices with Jenkins and Docker Compose
 
 [![Checks](https://github.com/christalselvin/Production-Grade-DevOps-Platform-for-Microservices/actions/workflows/checks.yml/badge.svg)](https://github.com/christalselvin/Production-Grade-DevOps-Platform-for-Microservices/actions/workflows/checks.yml)
@@ -17,15 +19,7 @@ A portfolio lab for building services written in four languages and running them
 
 The [Jenkinsfile](Jenkinsfile) prepares each service in its own directory before building the Compose images. The final stage calls the standalone `docker-compose` command. The local commands below use Compose v2.
 
-```mermaid
-flowchart TD
-  A[Jenkins workspace] --> B[Maven package]
-  B --> C[Go build]
-  C --> D[Python dependencies]
-  D --> E[npm install]
-  E --> F[Compose image build]
-  F --> G[Local runtime checks outside Jenkins]
-```
+![Jenkins prepares Maven, Go, Python and npm builds before Compose builds the images. Runtime checks run locally.](docs/workflow.svg)
 
 ## Inspect and run locally
 
